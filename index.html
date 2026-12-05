@@ -42,6 +42,52 @@
     });
   </script>
 
+  <!-- past-days-only-with-quiz -->
+  <style>
+    .react-datepicker__day.kv-nodata{opacity:.2;pointer-events:none;cursor:default;text-decoration:line-through}
+  </style>
+  <script>
+    /* Past days calendar: only dates that have a question set can be picked. */
+    (function () {
+      var have = null, first = '', MON = {January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12};
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function keyOf(el) {
+        var m = /, ([A-Za-z]+) (\d+)\w*, (\d{4})/.exec(el.getAttribute('aria-label') || '');
+        return m && MON[m[1]] ? m[3] + '-' + pad(MON[m[1]]) + '-' + pad(+m[2]) : null;
+      }
+      function apply() {
+        if (!have) return;
+        var days = document.querySelectorAll('.react-datepicker__day');
+        var firstMonth = '';
+        for (var i = 0; i < days.length; i++) {
+          var k = keyOf(days[i]); if (!k) continue;
+          var ok = !!have[k];
+          if (days[i].classList.contains('kv-nodata') === ok) days[i].classList.toggle('kv-nodata', !ok);
+          if (!ok) days[i].setAttribute('aria-disabled', 'true');
+        }
+        var hdr = document.querySelector('.react-datepicker__current-month');
+        var prev = document.querySelector('.react-datepicker__navigation--previous');
+        if (hdr && prev) {
+          var m = /([A-Za-z]+) (\d{4})/.exec(hdr.textContent || '');
+          if (m && MON[m[1]]) prev.style.visibility = (m[2] + '-' + pad(MON[m[1]]) <= first.slice(0, 7)) ? 'hidden' : '';
+        }
+      }
+      fetch('questions.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+        have = {};
+        (d.days || []).forEach(function (x) { if (x.questions && x.questions.length) { have[x.date] = 1; if (!first || x.date < first) first = x.date; } });
+        apply();
+      }).catch(function () {});
+      new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
+      ['click', 'keydown'].forEach(function (t) {
+        document.addEventListener(t, function (e) {
+          if (t === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+          var d = e.target && e.target.closest && e.target.closest('.react-datepicker__day.kv-nodata');
+          if (d) { e.stopPropagation(); e.preventDefault(); }
+        }, true);
+      });
+    })();
+  </script>
+
 </head>
 
 <body>
