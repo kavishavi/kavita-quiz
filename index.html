@@ -28,6 +28,20 @@
   <script data-goatcounter="https://kavishavi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type="module" crossorigin src="./1-kavita-v2-index-CUvsdCld.js"></script>
   <link rel="stylesheet" crossorigin href="./index-CFlVk0Qx.css">
+  <!-- results-modal-fit -->
+  <style>
+    .modal-overlay{overflow-y:auto;align-items:flex-start;padding:56px 0 16px;box-sizing:border-box;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .share-modal{margin:auto}
+    .close-modal{top:8px;right:8px;width:44px;height:44px;font-size:18px}
+  </style>
+  <script>
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('modal-overlay')) {
+        var b = e.target.querySelector('.close-modal'); if (b) b.click();
+      }
+    });
+  </script>
+
 </head>
 
 <body>
