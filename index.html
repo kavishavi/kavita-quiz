@@ -97,6 +97,31 @@
     <p>हर दिन छह सवाल: पंक्तियाँ पढ़कर बताइए कि कवि कौन है। इसे खेलने के लिए JavaScript चालू करें। A free daily Hindi poetry quiz - guess the poet from the lines.</p>
   </noscript>
 <a href="https://kavishavi.github.io/quizzes/" style="position:fixed;top:12px;left:12px;z-index:9999;background:#ffffff;color:#1a1a2e;border:1px solid #e2e8f0;border-radius:999px;padding:7px 14px;font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(15,23,42,.12)">सभी क्विज़</a>
+<!-- how-to-play -->
+<style>
+#kvHelpBtn{position:fixed;top:12px;left:12px;z-index:9999;background:#fff;color:#1a1a2e;border:1px solid #e2e8f0;border-radius:999px;padding:7px 14px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#kvHelpOv{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:56px 12px 16px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+#kvHelpCard{background:#fff;color:#1a1a2e;border-radius:12px;max-width:420px;width:100%;padding:18px 18px 16px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;position:relative;box-sizing:border-box}
+#kvHelpCard h2{margin:0 36px 10px 0;font-size:20px}
+#kvHelpCard ul{margin:0;padding-left:20px}
+#kvHelpCard li{margin:0 0 9px}
+#kvHelpX{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:inherit}
+#kvHelpOk{display:block;margin:6px auto 0;background:#111827;color:#fff;border:0;border-radius:8px;padding:9px 22px;font:600 15px inherit;cursor:pointer}
+</style>
+<script>
+(function () {
+  var b = document.createElement('button'); b.id = 'kvHelpBtn'; b.type = 'button'; b.textContent = '? कैसे खेलें';
+  var o = document.createElement('div'); o.id = 'kvHelpOv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+  o.innerHTML = '<div id="kvHelpCard"><button id="kvHelpX" type="button" aria-label="बंद करें">&times;</button><h2>कैसे खेलें</h2><ul><li>हर दिन <b>6 बहुविकल्पीय सवाल</b> होते हैं। एक जवाब चुनें और &lsquo;जवाब भेजें&rsquo; दबाएँ। हर सवाल के लिए <b>3 प्रयास</b> मिलते हैं।</li><li>अंक: पहले प्रयास में सही जवाब पर <b>10</b>, दूसरे में <b>9</b>, तीसरे में <b>8</b>, और प्रयास खत्म होने पर 0। कुल अंक 60 में से।</li><li><b>और जानें:</b> सवाल पूरा होने पर ऊपर उसका नंबर दबाएँ। वहाँ व्याख्या और उस जवाब के पीछे के पेज का <b>स्रोत देखें</b> लिंक दिखता है।</li><li><b>पुराने दिन:</b> ऊपर <b>पुराने दिन 📅</b> दबाकर कैलेंडर खोलें। सिर्फ़ वही तारीखें चुनी जा सकती हैं जिन दिनों का क्विज़ है।</li><li>हर दिन आधी रात (आपके स्थानीय समय) पर नए सवाल आते हैं। खत्म होने पर शेयर बटन से अपना नतीजा भेजें।</li></ul><button id="kvHelpOk" type="button">बंद करें</button></div>';
+  function open() { o.style.display = 'flex'; }
+  function close() { o.style.display = 'none'; }
+  b.addEventListener('click', open);
+  o.addEventListener('click', function (e) { if (e.target === o || e.target.id === 'kvHelpX' || e.target.id === 'kvHelpOk') close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  function add() { document.body.appendChild(b); document.body.appendChild(o); }
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+})();
+</script>
 <!-- quiz-crosslink -->
 <script>
 /* Quiet "next game" link shown on the end-of-game screen. Same file on every game.
