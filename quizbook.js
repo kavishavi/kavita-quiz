@@ -255,7 +255,15 @@
        after the old node get orphaned. The app also renders the countdown
        twice; attach only to the first. Drop anything that lost its anchor. */
     var hosts = document.querySelectorAll('.next-quiz-countdown');
-    var host0 = hosts.length ? hosts[0] : null;
+    /* Prefer the countdown inside the results modal: the page also renders
+       one behind the modal, and a line pinned there is never seen. */
+    var host0 = null;
+    for (var hi = 0; hi < hosts.length; hi++) {
+      var hp = hosts[hi].parentElement;
+      while (hp) { if (/modal/i.test(hp.className || '')) { host0 = hosts[hi]; break; } hp = hp.parentElement; }
+      if (host0) break;
+    }
+    if (!host0) host0 = hosts.length ? hosts[0] : null;
     var stale = document.querySelectorAll('#qbLine,#qbFeedBox');
     for (var k = 0; k < stale.length; k++) {
       var el = stale[k], prev = el.previousElementSibling;
