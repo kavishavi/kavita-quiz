@@ -251,6 +251,15 @@
   function renderLine() {
     var a = progress();
     if (!finished(a)) return;
+    /* React replaces the countdown node every second; the line/box we pinned
+       after the old node get orphaned. Drop any that lost their host. */
+    var stale = document.querySelectorAll('#qbLine,#qbFeedBox');
+    for (var k = 0; k < stale.length; k++) {
+      var el = stale[k], prev = el.previousElementSibling;
+      var anchored = prev && ((el.id === 'qbLine' && prev.classList && prev.classList.contains('next-quiz-countdown')) ||
+                              (el.id === 'qbFeedBox' && prev.id === 'qbLine'));
+      if (!anchored) el.parentNode.removeChild(el);
+    }
     var hosts = document.querySelectorAll('.next-quiz-countdown');
     for (var i = 0; i < hosts.length; i++) {
       var h = hosts[i];
