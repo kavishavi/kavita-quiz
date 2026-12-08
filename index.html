@@ -222,6 +222,16 @@
     markDone(GAMES[self].id);
     var g = nextGame();
     var hs = hosts(), h, existing, j;
+    /* Drop orphaned copies: React swaps the countdown node every second and
+       the old node's link stays behind. Keep only links on a live host. */
+    var all = document.querySelectorAll('.kv-xlink'), k, el2, ok;
+    for (k = 0; k < all.length; k++) {
+      el2 = all[k]; ok = false;
+      for (j = 0; j < hs.length; j++) {
+        if (hs[j].mode === 'afterend' ? el2.previousElementSibling === hs[j].el : el2.parentElement === hs[j].el) { ok = true; break; }
+      }
+      if (!ok && el2.parentNode) el2.parentNode.removeChild(el2);
+    }
     for (j = 0; j < hs.length; j++) {
       h = hs[j];
       existing = h.mode === 'afterend' ? h.el.nextElementSibling : h.el.querySelector('.kv-xlink');
