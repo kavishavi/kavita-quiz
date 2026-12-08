@@ -271,6 +271,17 @@
                               (el.id === 'qbFeedBox' && prev.id === 'qbLine' && prev.previousElementSibling === host0));
       if (!anchored) el.parentNode.removeChild(el);
     }
+    /* The app's own cross-game link (kv-xlink) is pinned after the countdown
+       the same way; when React swaps the node its copies pile up as orphans.
+       While a live countdown exists, a legit one always directly follows a
+       countdown host; drop the rest (embed only - standalone stays as-is). */
+    if (IN_FRAME && host0) {
+      var xl = document.querySelectorAll('.kv-xlink');
+      for (var x = 0; x < xl.length; x++) {
+        var xp = xl[x].previousElementSibling;
+        if (!xp || !xp.classList || !xp.classList.contains('next-quiz-countdown')) xl[x].parentNode.removeChild(xl[x]);
+      }
+    }
     hosts = host0 ? [host0] : [];
     for (var i = 0; i < hosts.length; i++) {
       var h = hosts[i];
