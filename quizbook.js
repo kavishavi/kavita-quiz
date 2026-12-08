@@ -33,6 +33,11 @@
     return !!msg;
   }
   if (IN_FRAME) {
+    /* The fixed "All quizzes" pill duplicates Quizbook's own quiz bar -
+       hide it inside the embed (standalone keeps it). */
+    var stq = document.createElement('style');
+    stq.textContent = 'a[href*="kavishavi.github.io/quizzes"][style*="position:fixed"]{display:none!important}';
+    (document.head || document.documentElement).appendChild(stq);
     document.addEventListener('click', function (e) {
       var path = e.composedPath ? e.composedPath() : [];
       for (var i = 0; i < path.length; i++) {
