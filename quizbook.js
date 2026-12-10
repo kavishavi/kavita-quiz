@@ -32,6 +32,10 @@
     if (msg) { try { window.parent.postMessage(msg, 'https://kavishavi.github.io'); } catch (e) {} }
     return !!msg;
   }
+  /* After a post or removal, ask the Quizbook page to refetch results right away. */
+  function tellParentRefresh() {
+    try { window.parent.postMessage({ qb: 1, nav: 'refresh', id: QUIZ }, 'https://kavishavi.github.io'); } catch (e) {}
+  }
   if (IN_FRAME) {
     /* The fixed "All quizzes" pill duplicates Quizbook's own quiz bar -
        hide it inside the embed (standalone keeps it). */
@@ -199,7 +203,10 @@
       return r.json();
     }).then(function (rows) {
       posting = false;
-      if (rows && rows[0] && rows[0].id) { lsset(postKey(), JSON.stringify({ id: rows[0].id })); feedCache.ts = 0; }
+      if (rows && rows[0] && rows[0].id) {
+        lsset(postKey(), JSON.stringify({ id: rows[0].id })); feedCache.ts = 0;
+        tellParentRefresh();
+      }
       renderLine();
     }).catch(function () {
       posting = false;
@@ -217,6 +224,7 @@
       lsdel(postKey());
       lsset(removedKey(), '1');
       feedCache.ts = 0;
+      tellParentRefresh();
       renderLine();
     }).catch(function () {});
   }
